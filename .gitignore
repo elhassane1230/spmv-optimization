@@ -1,0 +1,12 @@
+# Build artifacts
+*.o
+spmv
+spmv-ofast
+
+# Generated results and large matrices (keep the sample + example figure)
+results/
+data/*.mtxt
+data/*.txt
+!data/sample_200.mtxt
+
+.DS_Store
