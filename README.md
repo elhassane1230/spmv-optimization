@@ -11,11 +11,7 @@ scaling — each measured for throughput (GFlop/s) and checked for correctness.
 ![SIMD](https://img.shields.io/badge/SIMD-AVX2%20%2B%20FMA-red)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-> **Background.** This code accompanies a comparative study of SpMV performance
-> across compilers (GCC, Intel ICX, AMD AOCC), optimization flags and OpenMP chunk
-> sizes. The original kernel source was lost; this repository rebuilds it from the
-> study's description (CSR kernel, 32-byte alignment, ×4 unrolling, AVX2 FMA) and
-> adds a clean benchmark harness and extra studies so the results are reproducible.
+
 
 ---
 
