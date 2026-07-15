@@ -4,7 +4,7 @@ A from-scratch, benchmarked implementation of **sparse matrix–vector
 multiplication (SpMV)** in the **CSR** format, in C with **OpenMP** and **AVX2/FMA**
 intrinsics. It reconstructs and extends an HPC study comparing optimization
 strategies: three kernels, several OpenMP schedules and chunk sizes, and thread
-scaling — each measured for throughput (GFlop/s) and checked for correctness.
+scaling, each measured for throughput (GFlop/s) and checked for correctness.
 
 ![C](https://img.shields.io/badge/C-C11-blue)
 ![Parallel](https://img.shields.io/badge/parallel-OpenMP-orange)
@@ -19,14 +19,14 @@ scaling — each measured for throughput (GFlop/s) and checked for correctness.
 
 Given a sparse matrix `A` (mostly zeros) and a dense vector `x`, compute
 `y = A · x`. Only the non-zeros are stored (CSR: values, column indices, and
-per-row start offsets), so the kernel is **memory-bound** and irregular — which is
+per-row start offsets), so the kernel is **memory-bound** and irregular, which is
 exactly what makes its optimization interesting.
 
 ## Kernels
 
 | Kernel | Description |
 |--------|-------------|
-| `baseline`  | Sequential scalar CSR — the reference and correctness oracle. |
+| `baseline`  | Sequential scalar CSR, the reference and correctness oracle. |
 | `openmp`    | Parallel scalar, `#pragma omp parallel for schedule(runtime)` so the schedule and chunk size are chosen at run time. |
 | `optimized` | Parallel, inner loop **unrolled ×4** and **vectorized with AVX2 + FMA** (`_mm256_fmadd_pd`, gathering `x` values by column index), with a scalar remainder. Arrays are **32-byte aligned** (`posix_memalign`). |
 
@@ -108,8 +108,8 @@ Example kernel comparison (single thread; the gap widens with more threads):
   efficiency; larger chunks gave diminishing returns.
 - **AOCC** produced the fastest binaries on the AMD test machine, ahead of GCC and
   Intel ICX; `-Ofast` did not always beat `-O3`.
-- Applying the profiler's suggestions — **32-byte alignment, ×4 unrolling and AVX2
-  vectorization** — cut the kernel time from about **46 s to 38 s**.
+- Applying the profiler's suggestions, **32-byte alignment, ×4 unrolling and AVX2
+  vectorization**, cut the kernel time from about **46 s to 38 s**.
 
 ## Project structure
 
